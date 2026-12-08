@@ -8,7 +8,7 @@
 | Name             | GitHub Handle                         | Contribution                                                                                                              |
 | ---------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Nevaeh Dickerson | [@vaeh4codes](https://github.com/vaeh4codes) | [September EDA](artifacts/september/gate4-september-milestone-reproducible-project/), the [October modeling plan and split](artifacts/october/gate1-issue-reproducible-project/), and the [Gate 4 comparison](artifacts/october/gate4-october-milestone-reproducible-project/) |
-| Matthew Tan      | [@mtan121](https://github.com/mtan121) | [Gate 2](notebooks/OctoberMilestones/October_Gate_2.ipynb)                                                                |
+| Matthew Tan | [@mtan121](https://github.com/mtan121) | [September Gate 2 EDA](notebooks/SeptemberMilestone/) (data dictionary, baseline MAE, and feature analysis) and [October Gate 1](notebooks/OctoberMilestones/OctoberGate1.ipynb) (modeling plan, 70/15/15 train/val/test split, and [partition manifest](artifacts/october/gate1-issue-reproducible-project/splits/gate1_partition_manifest.csv)) |                                                                |
 | Andre Miller     | [@andredmiller12](https://github.com/andredmiller12) | [Gate 3](notebooks/OctoberMilestones/October_Gate_3.ipynb)                                                     |
 
 
