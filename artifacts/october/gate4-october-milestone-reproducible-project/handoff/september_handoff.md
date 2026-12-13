@@ -16,7 +16,7 @@ This handoff is not approved. The September teammate sign-off is still blank in 
 
 | Item | October decision |
 | --- | --- |
-| REC-002, research model types for a paid-amount estimate | Adopted as the random forest and XGBoost comparison in [`../experiments/experiment_register.csv`](../experiments/experiment_register.csv). This package does not name a winner. |
+| REC-002, research model types for a paid-amount estimate | Adopted as the random forest and XGBoost comparison in [`../experiments/experiment_register.csv`](../experiments/experiment_register.csv). The winning model is the XGBoost grid search, named by the lowest validation MAE in the [Gate 3 comparison](../../gate3-issue-reproducible-project/comparison/validation_mae.csv). |
 | REC-001, decide whether outlier points need different handling | Deferred. No rows were removed. |
 
 The modeling contract is [`../modeling-contract.md`](../modeling-contract.md).

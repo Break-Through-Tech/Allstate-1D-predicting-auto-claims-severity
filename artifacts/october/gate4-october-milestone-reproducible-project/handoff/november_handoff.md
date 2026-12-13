@@ -17,11 +17,13 @@ Use [`../preprocessing/training_preprocessor.py`](../preprocessing/training_prep
 
 The field list is [`../field_roles.csv`](../field_roles.csv): `cat1` through `cat116` and `cont1` through `cont14`. No field was added or removed after seeing validation error.
 
-## No model was selected
+## Winning model
 
-October does not name a provisional model. Both the random forest and XGBoost have a lower validation miss than the training-mean and training-median constants, and the two model scores are close. XGBoost's validation miss is $1,171.72. The forest's is $1,291.59. The gap is about $119.87, under 10% of the forest score. [`../experiments/reliability.md`](../experiments/reliability.md) records that this is too weak to prefer one model.
+The winning model is the XGBoost grid search. It has the lowest validation MAE on the 28,248 validation claims, $1,170.49. The forest grid's validation MAE is $1,291.53. Both grid scores are lower than the training mean, $1,978.40, and the training median, $1,827.31. The scores are in the [Gate 3 comparison table](../../gate3-issue-reproducible-project/comparison/validation_mae.csv).
 
-November reports both models beside both constants. A test score does not create a winner after the fact.
+The XGBoost search chose a cap of 200 trees, depth 6, and a learning rate of 0.1, with `objective='reg:absoluteerror'` and `random_state=1`. Early stopping kept 200 trees. On the 285 largest validation claims, the forest grid is closer. That check does not change the winning model.
+
+November reports the training mean, the training median, and both grid models. A test score does not rename the winning model after the fact.
 
 ## Evaluation code and split
 
@@ -40,7 +42,7 @@ The frozen split is [`../manifests/gate1_partition_manifest.csv`](../manifests/g
 | Keep all 130 inputs | Done. This is the comparison that was scored. |
 | Drop a field because its September correlation with `loss` was weak | Not done. `cont1` is about -0.01 on the full September file and stays in. |
 | Drop a field only because it is correlated with another field | Not done. These full-file pairs stay in: `cont11` and `cont12` (about 0.994), `cont1` and `cont9` (about 0.930), and `cont6` and `cont10` (about 0.883). Those September figures include claims that are now validation and test. |
-| Refit XGBoost after removing one field from the `cont11` and `cont12` pair | Deferred. Choose the removed field from the training claims only. Use this same preprocessing, the same 5 training folds, `random_state=1`, and one validation score on the same 28,248 claims. Keep the field unless that validation score is lower than $1,171.72. This was not run. October had already used its one iteration on the training-versus-fold check, and that check did not support another fit. |
+| Refit XGBoost after removing one field from the `cont11` and `cont12` pair | Deferred. Choose the removed field from the training claims only. Use this same preprocessing, the same 5 training folds, `random_state=1`, and one validation score on the same 28,248 claims. Keep the field unless that validation score is lower than the winning model's $1,170.49. This was not run. October had already used its one iteration on the training-versus-fold check, and that check did not support another fit. |
 | Target encoding | Out of scope for the recorded comparison. |
 | Separate handling for outlier points, without deleting rows | Deferred from September recommendation REC-001. |
 
@@ -51,10 +53,10 @@ The frozen split is [`../manifests/gate1_partition_manifest.csv`](../manifests/g
 
 ## November plan
 
-**Final evaluation.** Score the training mean, the training median, the recorded random forest, and the recorded XGBoost on the 28,248 test claims. Fit preprocessing and models on the training claims only. Do not refit them on the test claims, and do not use the test paid amounts to choose a model, a feature, or a new seed. Report all four test scores in original dollars. The validation table stays as the October comparison. The test table is a separate final check. Because September already explored the full file, say that this internal test is a held-out slice of a file the team has already seen. It is not a later time period.
+**Final evaluation.** Score the training mean, the training median, the forest grid, and the XGBoost grid on the 28,248 test claims. Fit preprocessing and models on the training claims only. Do not refit them on the test claims, and do not use the test paid amounts to choose a model, a feature, or a new seed. Report all four test scores in original dollars. The validation table stays as the October comparison, and the winning model stays the XGBoost grid search. The test table is a separate final check. Because September already explored the full file, say that this internal test is a held-out slice of a file the team has already seen. It is not a later time period.
 
 **Key predictors, if time permits.** Any importance or coefficient check uses training claims only. The result is a rank of anonymous columns on this file. `cat*` and `cont*` names are statistical predictors. They are not confirmed business concepts. The project overview's examples of field types are not a dictionary for these columns. A column score does not show a cause and does not set a reserve for one claim.
 
-**Presentation.** Show the split, the two constant scores, the two model scores, the large-claim check on 285 validation claims, and the decision not to name a model. State that the fields have not been confirmed as available at first filing, and that September had already looked at all 188,318 claims before the split.
+**Presentation.** Show the split, the two constant scores, the two grid-model scores, the large-claim check on 285 validation claims, and the XGBoost grid search as the winning model. State that the fields have not been confirmed as available at first filing, and that September had already looked at all 188,318 claims before the split.
 
 **Result documentation.** Add the test scores next to this handoff when they exist. Keep the validation tables in [`../experiments/validation_mae.csv`](../experiments/validation_mae.csv). Keep the plain-language account in [`october_report.md`](october_report.md).

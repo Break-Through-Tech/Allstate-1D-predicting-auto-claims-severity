@@ -11,8 +11,8 @@ Gate 4 is not passed. September's teammate sign-off is still blank, and [`review
 | Path | Role |
 | --- | --- |
 | [`handoff/september_handoff.md`](handoff/september_handoff.md) | September handoff and the two recommendation decisions. Sign-off still open. |
-| [`handoff/october_report.md`](handoff/october_report.md) | Plain-language October report: split, scores, comparison, and the decision not to name a model |
-| [`handoff/november_handoff.md`](handoff/november_handoff.md) | November package: pipeline version, no-selection decision, test plan, deferred feature test, and advisor questions |
+| [`handoff/october_report.md`](handoff/october_report.md) | Plain-language October report: split, scores, comparison, and the XGBoost grid search as the winning model |
+| [`handoff/november_handoff.md`](handoff/november_handoff.md) | November package: pipeline version, the XGBoost grid search as the winning model, test plan, deferred feature test, and advisor questions |
 | [`modeling-contract.md`](modeling-contract.md) | Task, field roles, MAE rule, and the limits on a score |
 | [`evaluation-plan.md`](evaluation-plan.md) | Validation use, 5 training folds, stopping rule, and the November holdout |
 | [`field_roles.csv`](field_roles.csv) | Role and model-input flag for all 132 columns |

@@ -1,6 +1,6 @@
 # October report
 
-This report describes the October model comparison for the supplied Allstate claims file. It states the split, the two constant scores, the two models that were fit, the validation comparison, the main error pattern, and the decision not to name a model. The exact figures are in the tables linked below.
+This report describes the October model comparison for the supplied Allstate claims file. It states the split, the two constant scores, the two models that were fit, the validation comparison, the main error pattern, and the winning model. The winning model is the XGBoost grid search. The exact figures are in the tables linked below.
 
 One row is one anonymized auto-insurance claim. The target is `loss`, the claim's paid amount, in dollars. The score is the average dollar miss on the validation claims: mean absolute error in the original paid-amount units.
 
@@ -71,9 +71,15 @@ The high-payment slice is the training 99th percentile, about $14,017. That slic
 
 Both models miss less than both constants on the large claims and on the remainder. Between the two models, the pattern splits. XGBoost has the smaller overall miss and the smaller miss on the 27,963 ordinary claims. The forest has the smaller miss on the 285 large claims. The same split appears between the constants: the median is closer overall, and the mean is closer on the large claims. The large-claim figure is a check on 285 claims. It was not used as a new rule for picking a model.
 
-## Decision
+## Winning model
 
-October does not name a provisional model. Both models beat both constants, and the two model scores are close. [`../experiments/reliability.md`](../experiments/reliability.md) records that the evidence is too weak to prefer one. The deferred feature test, dropping one field from the `cont11` and `cont12` pair, was not run. It is written in [`november_handoff.md`](november_handoff.md).
+The winning model is the XGBoost grid search. The naming rule is the lowest validation MAE on the same 28,248 claims. That score is $1,170.49. The forest grid's validation MAE is $1,291.53. The training mean is $1,978.40, and the training median is $1,827.31.
+
+The XGBoost search chose a cap of 200 trees, depth 6, and a learning rate of 0.1, with `objective='reg:absoluteerror'` and `random_state=1`. Early stopping kept 200 trees. The forest search chose a cap of 200 trees and depth 12, with at least 20 training claims in each final group. Early stopping kept 140 trees.
+
+On the 285 validation claims at or above the training 99th percentile, about $14,017.41, the forest grid's MAE is $8,887.79 and the XGBoost grid's MAE is $9,220.45. The forest grid is closer on that slice. The slice does not change the winning model.
+
+Those grid scores are in [`../../gate3-issue-reproducible-project/comparison/validation_mae.csv`](../../gate3-issue-reproducible-project/comparison/validation_mae.csv) and [`../../gate3-issue-reproducible-project/comparison/high_loss_tail.csv`](../../gate3-issue-reproducible-project/comparison/high_loss_tail.csv). The deferred feature test, dropping one field from the `cont11` and `cont12` pair, was not run. It is written in [`november_handoff.md`](november_handoff.md).
 
 ## Limits
 

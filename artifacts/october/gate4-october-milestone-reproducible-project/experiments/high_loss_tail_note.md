@@ -2,8 +2,6 @@
 
 The cut is the training 99th percentile of loss, $14,017.41. That slice has 285 validation claims. The other 27,963 validation claims are the remainder.
 
-Both models have a lower overall validation MAE than both constants, and both models also have a lower MAE on the 285 large claims. On that comparison, overall error and large-claim error move together.
+The high-loss chart compares the training mean, the training median, the forest grid, and the XGBoost grid on those 285 claims. The forest grid's MAE is $8,887.79. The XGBoost grid's MAE is $9,220.45. Both are lower than the training mean, $15,529.25, and the training median, $16,449.18. The grid rows are in the [Gate 3 high-loss table](../../gate3-issue-reproducible-project/comparison/high_loss_tail.csv).
 
-They do not move together between the two models. XGBoost has the lower overall validation MAE, $1,171.72 against the forest's $1,291.59. The forest has the lower large-claim MAE, $8,868.69 against XGBoost's $9,265.72. The same split appears between the constants: the median has the lower overall MAE, and the mean has the lower large-claim MAE.
-
-This note does not select a model. The large-claim MAE is a check on 285 claims, not a reason to prefer the forest or XGBoost.
+The winning model is the XGBoost grid search. Its overall validation MAE is $1,170.49, lower than the forest grid's $1,291.53. The forest grid is closer on these 285 claims. That slice does not change the winning model.

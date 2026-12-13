@@ -10,3 +10,5 @@ October has four gates. Each gate folder is where that gate's evidence will go. 
 - `gate4-october-milestone-reproducible-project/` — October evidence package, October report, and November handoff. Independent sign-off is still open.
 
 Work starts from the approved September Gate 4 handoff. The target stays `loss`. Scores are mean absolute error on a named held-out partition, in original `loss` units. `id` is not a model input. Learned preprocessing and models are fit on training rows only. Valid high-loss claims stay in the data.
+
+The winning model is the XGBoost grid search in the Gate 3 bundle. Its validation MAE is $1,170.49, the lowest score on the 28,248 validation claims.
